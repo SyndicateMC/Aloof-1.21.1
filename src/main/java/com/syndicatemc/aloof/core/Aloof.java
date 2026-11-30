@@ -42,12 +42,10 @@ public class Aloof {
         AloofBlocks.BLOCKS.register(bus);
         AloofItems.ITEMS.register(bus);
         AloofEntityTypes.ENTITY_TYPES.register(bus);
-        AloofParticleTypes.PARTICLE_TYPES.register(bus);
         AloofSoundEvents.SOUND_EVENTS.register(bus);
         AloofCriteriaTriggers.TRIGGERS.register(bus);
 
         bus.addListener(this::commonSetup);
-        bus.addListener(this::clientSetup);
         bus.addListener(this::dataSetup);
 
         //container.registerConfig(ModConfig.Type.COMMON, AloofConfig.COMMON_SPEC);
@@ -55,10 +53,6 @@ public class Aloof {
 
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(AloofCompat::registerCompat);
-    }
-
-    private void clientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(AloofClientCompat::registerCompat);
     }
 
     private void dataSetup(GatherDataEvent event) {
