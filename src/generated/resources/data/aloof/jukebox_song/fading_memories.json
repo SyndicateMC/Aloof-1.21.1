@@ -1,0 +1,8 @@
+{
+  "comparator_output": 1,
+  "description": {
+    "translate": "jukebox_song.aloof.fading_memories"
+  },
+  "length_in_seconds": 138.0,
+  "sound_event": "aloof:music_disc.fading_memories"
+}

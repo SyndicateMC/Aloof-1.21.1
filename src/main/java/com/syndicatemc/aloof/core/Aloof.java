@@ -1,5 +1,6 @@
 package com.syndicatemc.aloof.core;
 
+import com.syndicatemc.aloof.core.data.AloofDatapackProvider;
 import com.syndicatemc.aloof.core.data.client.AloofBlockStateProvider;
 import com.syndicatemc.aloof.core.data.client.AloofItemModelProvider;
 import com.syndicatemc.aloof.core.data.client.AloofSpriteSourceProvider;
@@ -60,7 +61,6 @@ public class Aloof {
         PackOutput output = generator.getPackOutput();
         CompletableFuture<HolderLookup.Provider> provider = event.getLookupProvider();
         ExistingFileHelper helper = event.getExistingFileHelper();
-        //AloofDataPackProvider datapack = new AloofDataPackProvider(output, provider);
 
         boolean server = event.includeServer();
         AloofBlockTagsProvider blockTags = new AloofBlockTagsProvider(output, provider, helper);
@@ -73,6 +73,7 @@ public class Aloof {
         generator.addProvider(server, new AloofDataMapProvider(output, provider));
         generator.addProvider(server, AloofAdvancementProvider.create(output, provider, helper));
         generator.addProvider(server, new AloofAdvancementModifierProvider(output, provider));
+        generator.addProvider(server, new AloofDatapackProvider(output, provider));
 
         boolean client = event.includeClient();
         generator.addProvider(client, new AloofBlockStateProvider(output, helper));

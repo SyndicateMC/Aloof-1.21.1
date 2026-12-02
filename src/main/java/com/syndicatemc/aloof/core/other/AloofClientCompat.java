@@ -9,6 +9,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import static com.syndicatemc.aloof.core.registry.AloofBlocks.*;
 
 public class AloofClientCompat {
+
     public static void registerCompat() {
         AloofBlocks.setupTabEditors();
         AloofItems.setupTabEditors();

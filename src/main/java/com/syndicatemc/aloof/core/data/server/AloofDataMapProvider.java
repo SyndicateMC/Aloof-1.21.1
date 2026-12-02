@@ -1,6 +1,5 @@
 package com.syndicatemc.aloof.core.data.server;
 
-import com.syndicatemc.aloof.core.registry.AloofBlocks;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.DataMapProvider;

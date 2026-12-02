@@ -65,7 +65,7 @@ public class SoakedPumiceBlock extends WetSpongeBlock {
 
     private void checkIfShouldSolidify(Level level, BlockPos pos, BlockState state, FluidState fluidState) {
         if (shouldSolidify(level, pos, state, fluidState)) {
-            level.setBlock(pos, AloofBlocks.SMOOTH_PUMICE.get().defaultBlockState(), 11);
+            //level.setBlock(pos, AloofBlocks.SMOOTH_PUMICE.get().defaultBlockState(), 11);
             level.levelEvent(2009, pos, 0);
             level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1.0F, (1.0F + level.getRandom().nextFloat() * 0.2F) * 0.7F);
         }

@@ -19,7 +19,9 @@ public class AloofItemModelProvider extends BlueprintItemModelProvider {
                 LOOFAH_SEEDS, SILPHIUM_SEEDS,
                 SILPHIUM_FLOWER,
 
-                HEALING_SALVE, HEALING_BOMB_MINECART
+                HEALING_SALVE, HEALING_BOMB_MINECART,
+
+                MUSIC_DISC_MEMORIES, MUSIC_DISC_FADING_MEMORIES
         }) {
             this.basicItem(item.get());
         }

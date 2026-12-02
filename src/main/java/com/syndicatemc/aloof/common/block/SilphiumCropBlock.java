@@ -1,7 +1,6 @@
 package com.syndicatemc.aloof.common.block;
 
 import com.mojang.serialization.MapCodec;
-import com.syndicatemc.aloof.core.data.server.tags.AloofBlockTagsProvider;
 import com.syndicatemc.aloof.core.other.AloofUtils;
 import com.syndicatemc.aloof.core.other.tags.AloofBlockTags;
 import com.syndicatemc.aloof.core.registry.AloofItems;
@@ -9,8 +8,6 @@ import com.syndicatemc.aloof.core.registry.AloofParticleTypes;
 import com.teamabnormals.blueprint.common.network.particle.SpawnParticlesPayload;
 import com.teamabnormals.blueprint.core.util.NetworkUtil;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -24,7 +21,6 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -108,9 +104,9 @@ public class SilphiumCropBlock extends BushBlock implements BonemealableBlock {
         VoxelShape shape = SHAPE_SECTION_1[0];
 
         if (section == 1) shape = SHAPE_SECTION_1[Math.min(age, 2)];
-        else if (section == 2) shape = SHAPE_SECTION_2[Math.min(age - 3, 2)];
-        else if (section == 3) shape = SHAPE_SECTION_3[Math.min(age - 5, 2)];
-        else if (section == 4) shape = SHAPE_SECTION_4[Math.min(age - 8, 1)];
+        else if (section == 2) shape = SHAPE_SECTION_2[Math.clamp(age - 3, 0, 2)];
+        else if (section == 3) shape = SHAPE_SECTION_3[Math.clamp(age - 5, 0, 2)];
+        else if (section == 4) shape = SHAPE_SECTION_4[Math.clamp(age - 8, 0, 1)];
 
         return shape.move(offset.x, offset.y, offset.z);
     }

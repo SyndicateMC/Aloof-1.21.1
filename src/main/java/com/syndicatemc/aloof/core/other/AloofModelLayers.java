@@ -4,7 +4,6 @@ import com.syndicatemc.aloof.client.model.HarvestChildModel;
 import com.syndicatemc.aloof.client.renderer.HealingBombMinecartRenderer;
 import com.syndicatemc.aloof.client.renderer.HealingBombRenderer;
 import com.syndicatemc.aloof.client.renderer.entity.HarvestChildRenderer;
-import com.syndicatemc.aloof.common.entity.living.HarvestChild;
 import com.syndicatemc.aloof.core.Aloof;
 import com.syndicatemc.aloof.core.registry.AloofEntityTypes;
 import net.minecraft.client.model.MinecartModel;

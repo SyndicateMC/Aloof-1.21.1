@@ -18,6 +18,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -93,6 +94,10 @@ public class MinecartHealingBomb extends AbstractMinecart {
 
     protected Item getDropItem() {
         return AloofItems.HEALING_BOMB_MINECART.get();
+    }
+
+    public ItemStack getPickResult() {
+        return new ItemStack(AloofItems.HEALING_BOMB_MINECART.get());
     }
 
     protected void explode(double radiusModifier) {

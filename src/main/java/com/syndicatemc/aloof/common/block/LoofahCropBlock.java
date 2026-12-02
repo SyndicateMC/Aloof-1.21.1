@@ -75,7 +75,7 @@ public class LoofahCropBlock extends BushBlock implements BonemealableBlock {
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         Vec3 offset = state.getOffset(level, pos);
-        VoxelShape shape = state.getValue(HALF) == DoubleBlockHalf.LOWER ? SHAPE_LOWER[Math.min(state.getValue(AGE), 3)] : SHAPE_UPPER[state.getValue(AGE) - 4];
+        VoxelShape shape = state.getValue(HALF) == DoubleBlockHalf.LOWER ? SHAPE_LOWER[Math.min(state.getValue(AGE), 3)] : SHAPE_UPPER[Math.max(0, state.getValue(AGE) - 4)];
 
         return shape.move(offset.x, offset.y, offset.z);
     }
@@ -100,7 +100,6 @@ public class LoofahCropBlock extends BushBlock implements BonemealableBlock {
         int age = state.getValue(AGE);
         DoubleBlockHalf half = state.getValue(HALF);
         boolean canBonemeal = false;
-        BlockState belowState = level.getBlockState(pos.below());
         BlockState aboveState = level.getBlockState(pos.above());
 
         if (half == DoubleBlockHalf.LOWER) {

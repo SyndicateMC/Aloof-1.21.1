@@ -30,9 +30,9 @@ public class PumiceBlock extends AbstractSpongeBlock{
         return FluidTags.LAVA;
     }
 
-    protected BlockState getSaturatedBlock() {
-        return AloofBlocks.SOAKED_PUMICE.get().defaultBlockState();
-    }
+//    protected BlockState getSaturatedBlock() {
+//        return AloofBlocks.SOAKED_PUMICE.get().defaultBlockState();
+//    }
 
     protected SoundEvent getSound() {
         return SoundEvents.BUCKET_FILL_LAVA;

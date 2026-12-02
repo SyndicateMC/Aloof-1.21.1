@@ -112,7 +112,7 @@ public class PumiceBricksBlock extends Block {
                 .map(pos::offset)
                 .mapToInt(touchingPos -> {
                     BlockState touchingState = level.getBlockState(touchingPos);
-                    if (level.getFluidState(touchingPos).is(FluidTags.LAVA) || touchingState.is(AloofBlocks.SOAKED_PUMICE)) return 3;
+                    //if (level.getFluidState(touchingPos).is(FluidTags.LAVA) || touchingState.is(AloofBlocks.SOAKED_PUMICE)) return 3;
                     if (touchingState.is(Blocks.MAGMA_BLOCK)) return 2;
                     if (touchingState.getBlock() instanceof PumiceBricksBlock) return Math.max(touchingState.getValue(SATURATED) - 1, 0);
                     return 0;

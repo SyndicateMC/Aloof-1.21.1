@@ -5,28 +5,29 @@ import com.syndicatemc.aloof.core.Aloof;
 import com.syndicatemc.aloof.core.registry.AloofBlocks;
 import com.syndicatemc.aloof.core.registry.AloofItems;
 import com.teamabnormals.blueprint.common.remolder.data.RemolderProvider;
+import net.minecraft.advancements.critereon.LocationPredicate;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup.Provider;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.world.entity.animal.sniffer.Sniffer;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.entries.LootPoolEntries;
+import net.minecraft.world.level.storage.loot.predicates.LocationCheck;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
-import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
-import static com.teamabnormals.blueprint.common.remolder.RemolderTypes.replace;
-import static com.teamabnormals.blueprint.common.remolder.RemolderTypes.sequence;
-import static com.teamabnormals.blueprint.common.remolder.data.DynamicReference.target;
-import static com.teamabnormals.blueprint.common.remolder.data.DynamicReference.value;
+import static com.teamabnormals.blueprint.common.remolder.RemolderTypes.*;
 import static com.teamabnormals.blueprint.common.remolder.util.LootRemolders.*;
 
 public class AloofDataRemolderProvider extends RemolderProvider {
@@ -36,12 +37,16 @@ public class AloofDataRemolderProvider extends RemolderProvider {
 
     @Override
     protected void registerEntries(Provider provider) {
+        HolderGetter<Biome> biomes = provider.lookupOrThrow(Registries.BIOME);
+
         String snifferDigging = "loot_table/gameplay/sniffer_digging";
+        LootItemCondition.Builder inLushCaves = LocationCheck.checkLocation(LocationPredicate.Builder.location().setBiomes(HolderSet.direct(biomes.getOrThrow(Biomes.LUSH_CAVES))));
         this.entry(snifferDigging)
                 .path(snifferDigging)
                 .remolder(sequence(
                         addEntry(0, LootItem.lootTableItem(AloofItems.LOOFAH_SEEDS).build()),
-                        addEntry(0, LootItem.lootTableItem(AloofItems.SILPHIUM_SEEDS).build())
+                        addEntry(0, LootItem.lootTableItem(AloofItems.SILPHIUM_SEEDS).build()),
+                        addEntry(0, LootItem.lootTableItem(AloofItems.MUSIC_DISC_FADING_MEMORIES).when(inLushCaves).build())
                 ));
 
         String pitcherPlant = "loot_table/blocks/pitcher_crop";

@@ -3,11 +3,8 @@ package com.syndicatemc.aloof.core.registry;
 import com.syndicatemc.aloof.common.block.*;
 import com.syndicatemc.aloof.core.Aloof;
 import com.teamabnormals.blueprint.common.block.BlueprintDirectionalBlock;
-import com.teamabnormals.blueprint.core.util.PropertyUtil;
 import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator;
 import com.teamabnormals.blueprint.core.util.registry.BlockSubRegistryHelper;
-import net.minecraft.core.Direction;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -35,11 +32,11 @@ public class AloofBlocks {
     public static final DeferredBlock<Block> PITCHER_ROOT = BLOCKS.createBlock("pitcher_root", () -> new PitcherRootBlock(AloofProperties.PITCHER_ROOT));
     public static final DeferredBlock<Block> PITCHER_ROOT_BUNDLE = BLOCKS.createBlock("pitcher_root_bundle", () -> new BlueprintDirectionalBlock(AloofProperties.PITCHER_ROOT_BUNDLE));
 
-    public static final DeferredBlock<Block> PUMICE = BLOCKS.createBlock("pumice", () -> new PumiceBlock(AloofProperties.PUMICE));
-    public static final DeferredBlock<Block> SOAKED_PUMICE = BLOCKS.createBlock("soaked_pumice", () -> new SoakedPumiceBlock(AloofProperties.SOAKED_PUMICE));
-    public static final DeferredBlock<Block> SMOOTH_PUMICE = BLOCKS.createBlock("smooth_pumice", () -> new Block(AloofProperties.PUMICE));
-    public static final DeferredBlock<Block> POLISHED_PUMICE = BLOCKS.createBlock("polished_pumice", () -> new Block(AloofProperties.PUMICE));
-    public static final DeferredBlock<Block> PUMICE_BRICKS = BLOCKS.createBlock("pumice_bricks", () -> new PumiceBricksBlock(AloofProperties.PUMICE_BRICKS));
+//    public static final DeferredBlock<Block> PUMICE = BLOCKS.createBlock("pumice", () -> new PumiceBlock(AloofProperties.PUMICE));
+//    public static final DeferredBlock<Block> SOAKED_PUMICE = BLOCKS.createBlock("soaked_pumice", () -> new SoakedPumiceBlock(AloofProperties.SOAKED_PUMICE));
+//    public static final DeferredBlock<Block> SMOOTH_PUMICE = BLOCKS.createBlock("smooth_pumice", () -> new Block(AloofProperties.PUMICE));
+//    public static final DeferredBlock<Block> POLISHED_PUMICE = BLOCKS.createBlock("polished_pumice", () -> new Block(AloofProperties.PUMICE));
+//    public static final DeferredBlock<Block> PUMICE_BRICKS = BLOCKS.createBlock("pumice_bricks", () -> new PumiceBricksBlock(AloofProperties.PUMICE_BRICKS));
 
     public static final class AloofProperties {
         public static final Properties LOOFAH_CROP = Properties.ofFullCopy(Blocks.WHEAT).offsetType(BlockBehaviour.OffsetType.XZ).mapColor(MapColor.COLOR_CYAN);
@@ -47,9 +44,9 @@ public class AloofBlocks {
         public static final Properties LOOFAH_SPONGE = Properties.ofFullCopy(Blocks.SPONGE).mapColor(MapColor.TERRACOTTA_YELLOW);
         public static final Properties WET_LOOFAH_SPONGE = Properties.ofFullCopy(Blocks.WET_SPONGE).sound(SoundType.MUDDY_MANGROVE_ROOTS).mapColor(MapColor.TERRACOTTA_YELLOW);
 
-        public static final Properties PUMICE = Properties.ofFullCopy(Blocks.BLACKSTONE).sound(SoundType.DRIPSTONE_BLOCK).mapColor(MapColor.COLOR_GRAY);
-        public static final Properties SOAKED_PUMICE = Properties.ofFullCopy(Blocks.BLACKSTONE).sound(SoundType.DRIPSTONE_BLOCK).mapColor(MapColor.COLOR_ORANGE).lightLevel(state -> 12);
-        public static final Properties PUMICE_BRICKS = Properties.ofFullCopy(Blocks.BLACKSTONE).sound(SoundType.DRIPSTONE_BLOCK).mapColor(MapColor.COLOR_GRAY).lightLevel(state -> state.getValue(PumiceBricksBlock.SATURATED) * 4);
+//        public static final Properties PUMICE = Properties.ofFullCopy(Blocks.BLACKSTONE).sound(SoundType.DRIPSTONE_BLOCK).mapColor(MapColor.COLOR_GRAY);
+//        public static final Properties SOAKED_PUMICE = Properties.ofFullCopy(Blocks.BLACKSTONE).sound(SoundType.DRIPSTONE_BLOCK).mapColor(MapColor.COLOR_ORANGE).lightLevel(state -> 12);
+//        public static final Properties PUMICE_BRICKS = Properties.ofFullCopy(Blocks.BLACKSTONE).sound(SoundType.DRIPSTONE_BLOCK).mapColor(MapColor.COLOR_GRAY).lightLevel(state -> state.getValue(PumiceBricksBlock.SATURATED) * 4);
 
         public static final Properties SILPHIUM_CROP = Properties.ofFullCopy(Blocks.WHEAT).offsetType(BlockBehaviour.OffsetType.XZ).mapColor(MapColor.TERRACOTTA_LIGHT_GREEN);
         public static final Properties SILPHIUM_BUNDLE = Properties.ofFullCopy(Blocks.HAY_BLOCK).mapColor(MapColor.TERRACOTTA_LIGHT_GREEN);

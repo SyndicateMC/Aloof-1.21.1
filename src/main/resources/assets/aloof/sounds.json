@@ -29,5 +29,21 @@
       "aloof:block/healing_bomb/fuse"
     ],
     "subtitle": "subtitles.aloof.block.healing_bomb.fuse"
+  },
+  "music_disc.memories": {
+    "sounds": [
+      {
+        "name": "aloof:records/memories",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.fading_memories": {
+    "sounds": [
+      {
+        "name": "aloof:records/fading_memories",
+        "stream": true
+      }
+    ]
   }
 }

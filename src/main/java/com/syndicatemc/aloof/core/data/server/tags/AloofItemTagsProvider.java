@@ -34,6 +34,8 @@ public class AloofItemTagsProvider extends BlueprintItemTagsProvider {
 
         this.tag(Tags.Items.CROPS).add(AloofBlocks.LOOFAH_GOURD.asItem(), SILPHIUM_FLOWER.get());
 
+        this.tag(Tags.Items.MUSIC_DISCS).add(MUSIC_DISC_MEMORIES.get(), MUSIC_DISC_FADING_MEMORIES.get());
+
         this.tag(AloofItemTags.STORAGE_BLOCKS_SILPHIUM).add(AloofBlocks.SILPHIUM_BUNDLE.asItem());
     }
 }

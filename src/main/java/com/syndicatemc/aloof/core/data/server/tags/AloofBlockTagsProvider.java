@@ -30,21 +30,21 @@ public class AloofBlockTagsProvider extends BlockTagsProvider {
         this.tag(BlockTags.MINEABLE_WITH_AXE).add(
                 LOOFAH_GOURD.get(), PITCHER_ROOT.get(), PITCHER_ROOT_BUNDLE.get()
         );
-        this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
-                PUMICE.get(), SOAKED_PUMICE.get(),
-                SMOOTH_PUMICE.get(), POLISHED_PUMICE.get(),
-                PUMICE_BRICKS.get()
-        );
+//        this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
+//                PUMICE.get(), SOAKED_PUMICE.get(),
+//                SMOOTH_PUMICE.get(), POLISHED_PUMICE.get(),
+//                PUMICE_BRICKS.get()
+//        );
         this.tag(BlockTags.SWORD_EFFICIENT).add(
                 LOOFAH_CROP.get(), LOOFAH_GOURD.get(),
                 SILPHIUM_CROP.get(),
                 LIT_TORCHFLOWER.get()
             );
-        this.tag(BlockTags.NEEDS_STONE_TOOL).add(
-                PUMICE.get(), SOAKED_PUMICE.get(),
-                SMOOTH_PUMICE.get(), POLISHED_PUMICE.get(),
-                PUMICE_BRICKS.get()
-        );
+//        this.tag(BlockTags.NEEDS_STONE_TOOL).add(
+//                PUMICE.get(), SOAKED_PUMICE.get(),
+//                SMOOTH_PUMICE.get(), POLISHED_PUMICE.get(),
+//                PUMICE_BRICKS.get()
+//        );
 
         this.tag(BlockTags.CROPS).add(LOOFAH_CROP.get(), SILPHIUM_CROP.get());
         this.tag(BlockTags.MAINTAINS_FARMLAND).add(SILPHIUM_CROP.get());

@@ -3,7 +3,6 @@ package com.syndicatemc.aloof.core.other.tags;
 import com.syndicatemc.aloof.core.Aloof;
 import com.teamabnormals.blueprint.core.util.TagUtil;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
 public class AloofBlockTags {

@@ -4,8 +4,12 @@ import com.syndicatemc.aloof.common.entity.living.HarvestChild;
 import com.syndicatemc.aloof.core.Aloof;
 import com.syndicatemc.aloof.core.registry.AloofBlocks;
 import com.syndicatemc.aloof.core.registry.AloofEntityTypes;
+import com.syndicatemc.aloof.core.registry.AloofItems;
+import com.teamabnormals.blueprint.common.network.particle.SpawnParticlesPayload;
+import com.teamabnormals.blueprint.core.util.NetworkUtil;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -23,10 +27,11 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.ItemAbilities;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @EventBusSubscriber(modid = Aloof.MOD_ID)
 public class AloofEvents {
@@ -38,11 +43,11 @@ public class AloofEvents {
         Player player = event.getEntity();
         ItemStack useItem = event.getItemStack();
         InteractionHand hand = event.getHand();
+        RandomSource random = level.getRandom();
 
         if (state.is(Blocks.TORCHFLOWER)) {
             if (useItem.canPerformAction(ItemAbilities.FIRESTARTER_LIGHT)) {
                 event.setCanceled(true);
-                RandomSource random = level.getRandom();
                 level.setBlock(pos, AloofBlocks.LIT_TORCHFLOWER.get().defaultBlockState(), Block.UPDATE_ALL_IMMEDIATE);
                 if (useItem.getItem() instanceof FlintAndSteelItem) {
                     useItem.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
@@ -52,6 +57,25 @@ public class AloofEvents {
                     level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 1.0F, (random.nextFloat() - random.nextFloat()) * 0.2F + 1.0F);
                 }
                 player.swing(hand);
+            }
+        }
+
+        if (state.is(AloofBlocks.WET_LOOFAH_SPONGE)) {
+            if (useItem.is(AloofItems.MUSIC_DISC_FADING_MEMORIES)) {
+                useItem.shrink(1);
+                player.addItem(AloofItems.MUSIC_DISC_MEMORIES.get().getDefaultInstance());
+                level.setBlock(pos, AloofBlocks.LOOFAH_SPONGE.get().defaultBlockState(), 3);
+                level.playSound(null, pos, SoundEvents.WET_SPONGE_BREAK, SoundSource.BLOCKS, 1.0F, 1.1F + AloofUtils.getVariance(level.random, 0.1F));
+                if (level instanceof ServerLevel serverLevel) {
+                    List<SpawnParticlesPayload.ParticleInstance> bubbles = new ArrayList<>();
+                    for (int l = 0; l < 15; ++l) {
+                        double x = pos.getX() + 0.5D + AloofUtils.getVariance(random, 0.75F);
+                        double y = pos.getY() + 0.5D + AloofUtils.getVariance(random, 0.75F);
+                        double z = pos.getZ() + 0.5D + AloofUtils.getVariance(random, 0.75F);
+                        bubbles.add(new SpawnParticlesPayload.ParticleInstance(x, y, z, 0F, 0F, 0F));
+                    }
+                    NetworkUtil.spawnParticle(serverLevel, ParticleTypes.BUBBLE_POP, bubbles);
+                }
             }
         }
     }
