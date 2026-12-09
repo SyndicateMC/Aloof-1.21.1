@@ -2,7 +2,9 @@
   "required": true,
   "package": "com.syndicatemc.aloof.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [],
+  "mixins": [
+    "CampfireBlockEntityMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },

@@ -66,11 +66,11 @@ public class AloofLootTableProvider extends LootTableProvider {
                     LOOFAH_GOURD, LOOFAH_SPONGE, WET_LOOFAH_SPONGE,
                     SILPHIUM_BUNDLE, HEALING_BOMB,
 
-                    PITCHER_ROOT_BUNDLE,
+                    PITCHER_ROOT_BUNDLE
 
-                    PUMICE, SOAKED_PUMICE,
-                    SMOOTH_PUMICE, POLISHED_PUMICE,
-                    PUMICE_BRICKS
+//                    PUMICE, SOAKED_PUMICE,
+//                    SMOOTH_PUMICE, POLISHED_PUMICE,
+//                    PUMICE_BRICKS
             }) {
                 this.dropSelf(block.get());
             }

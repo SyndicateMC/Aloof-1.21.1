@@ -27,14 +27,14 @@ public class AloofBlockStateProvider extends BlueprintBlockStateProvider {
     protected void registerStatesAndModels() {
         loofahGourdBlock(LOOFAH_GOURD);
 
-        for (DeferredBlock<?> block : new DeferredBlock[]{
-                PUMICE, SMOOTH_PUMICE, POLISHED_PUMICE
-        }) {
-            this.block(block);
-        }
+//        for (DeferredBlock<?> block : new DeferredBlock[]{
+//                PUMICE, SMOOTH_PUMICE, POLISHED_PUMICE
+//        }) {
+//            this.block(block);
+//        }
         for (DeferredBlock<?> block : new DeferredBlock[]{
                 LOOFAH_SPONGE, WET_LOOFAH_SPONGE,
-                SOAKED_PUMICE
+                //SOAKED_PUMICE
         }) {
             this.cubeColumnBlock(block);
         }
@@ -49,7 +49,7 @@ public class AloofBlockStateProvider extends BlueprintBlockStateProvider {
 
         this.cubeBottomTopBlock(HEALING_BOMB);
 
-        pumiceBrickBlock(PUMICE_BRICKS);
+        //pumiceBrickBlock(PUMICE_BRICKS);
     }
 
     private void loofahCropBlock(DeferredBlock<?> loofahObject) {

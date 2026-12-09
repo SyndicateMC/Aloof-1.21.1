@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "aloof:block/soaked_pumice_bricks_stage1"
-  }
-}
