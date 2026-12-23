@@ -1,5 +1,6 @@
 package com.syndicatemc.aloof.common.item;
 
+import com.syndicatemc.aloof.core.AloofConfig;
 import com.syndicatemc.aloof.core.other.AloofUtils;
 import com.syndicatemc.aloof.core.other.tags.AloofEntityTypeTags;
 import com.syndicatemc.aloof.core.registry.AloofCriteriaTriggers;
@@ -42,6 +43,7 @@ public class HealingSalveItem extends Item {
         int maxDamage = stack.getMaxDamage();
         int currentDamage = stack.getDamageValue();
         boolean lastHit = currentDamage == maxDamage - 1;
+        float mult = AloofConfig.COMMON.salveHealAmount.get().floatValue();
         RandomSource random = level.random;
 
         if (entity.getMaxHealth() == entity.getHealth()) {
@@ -51,7 +53,7 @@ public class HealingSalveItem extends Item {
         }
         if (duration % getHealInterval() == 0 && duration < this.getUseDuration(stack, entity) - getInitialDelay()) {
             if (entity instanceof Player player) {
-                player.heal(1.0F);
+                player.heal(mult);
                 spawnParticles(level, player, random);
                 playSound(level, player, random, lastHit ? AloofSoundEvents.HEALING_SALVE_CONSUME.get() : AloofSoundEvents.HEALING_SALVE_USE.get());
                 if (!player.isCreative()) stack.setDamageValue(currentDamage + 1);
@@ -77,14 +79,15 @@ public class HealingSalveItem extends Item {
         float maxHealth = entity.getMaxHealth();
         float currentHealth = entity.getHealth();
         float missingHealth = maxHealth - currentHealth;
+        float mult = AloofConfig.COMMON.salveHealAmount.get().floatValue();
         Vec3 pos = player.position();
 
         if (maxHealth != currentHealth && !entity.isDeadOrDying() && !player.getCooldowns().isOnCooldown(stack.getItem()) && !entity.getType().is(AloofEntityTypeTags.HEALING_BLACKLIST)) {
-            float amount = Math.min(Math.min(remainingDamage, 5), missingHealth);
+            float amount = Math.min(Math.min(remainingDamage * mult, 5 * mult), missingHealth);
             entity.heal(amount);
             for (int i = 0; i < Math.round(amount); i++) spawnParticles(level, entity, random);
             playSound(level, entity, random, AloofSoundEvents.HEALING_SALVE_USE.get());
-            if (!player.isCreative()) stack.setDamageValue(currentDamage + Math.round(amount));
+            if (!player.isCreative()) stack.setDamageValue(currentDamage + Math.round(amount / mult));
             if (remainingDamage - Math.round(amount) == 0) {
                 if (player.getInventory().contains(Items.BOWL.getDefaultInstance())) {
                     stack.shrink(1);

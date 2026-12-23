@@ -29,7 +29,7 @@ public class CampfireBlockEntityMixin {
 
         if (level.getDayTime() % 20 == 0) for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(2.0D, 2.0D, 2.0))) {
             if (!entity.getType().is(AloofEntityTypeTags.HEALING_BLACKLIST) && level instanceof ServerLevel serverLevel) {
-                entity.heal(1F);
+                entity.heal(0.5F);
                 NetworkUtil.spawnParticle(serverLevel, AloofParticleTypes.SILPHIUM_HEART.get(), List.of(
                         new SpawnParticlesPayload.ParticleInstance(
                                 entity.getX() + AloofUtils.getVariance(serverLevel.random, 0.1F),

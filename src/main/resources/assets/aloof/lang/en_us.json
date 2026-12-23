@@ -22,8 +22,8 @@
   "item.aloof.healing_salve": "Healing Salve",
   "item.aloof.healing_bomb_minecart": "Minecart with Healing Bomb",
   "item.aloof.torchflower_seeds": "Torchflower Seeds",
-  "item.aloof.music_disc_memories": "Music Disc",
-  "item.aloof.music_disc_fading_memories": "Music Disc",
+  "item.aloof.music_disc_vestige": "Music Disc",
+  "item.aloof.music_disc_vestige_dirty": "Music Disc",
 
   "entity.aloof.harvest_child": "Harvest Child",
 
@@ -35,6 +35,6 @@
   "subtitles.aloof.block.healing_bomb.explode": "Healing explosion",
   "subtitles.aloof.block.healing_bomb.fuse": "Healing bomb fizzes",
 
-  "jukebox_song.aloof.memories": "Soap Sinclair - Memories",
-  "jukebox_song.aloof.fading_memories": "Soap Sinclair - Memories?"
+  "jukebox_song.aloof.vestige": "Soap Sinclair - Vestige",
+  "jukebox_song.aloof.vestige_dirty": "Soap Sinclair - Vestige?"
 }

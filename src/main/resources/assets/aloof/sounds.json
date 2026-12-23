@@ -30,18 +30,18 @@
     ],
     "subtitle": "subtitles.aloof.block.healing_bomb.fuse"
   },
-  "music_disc.memories": {
+  "music_disc.vestige": {
     "sounds": [
       {
-        "name": "aloof:records/memories",
+        "name": "aloof:records/vestige",
         "stream": true
       }
     ]
   },
-  "music_disc.fading_memories": {
+  "music_disc.vestige_dirty": {
     "sounds": [
       {
-        "name": "aloof:records/fading_memories",
+        "name": "aloof:records/vestige_dirty",
         "stream": true
       }
     ]

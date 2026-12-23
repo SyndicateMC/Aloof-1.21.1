@@ -1,6 +1,5 @@
 package com.syndicatemc.aloof.core.data.server.modifiers;
 
-import com.syndicatemc.aloof.common.block.SilphiumCropBlock;
 import com.syndicatemc.aloof.core.Aloof;
 import com.syndicatemc.aloof.core.registry.AloofBlocks;
 import com.syndicatemc.aloof.core.registry.AloofItems;
@@ -46,7 +45,7 @@ public class AloofDataRemolderProvider extends RemolderProvider {
                 .remolder(sequence(
                         addEntry(0, LootItem.lootTableItem(AloofItems.LOOFAH_SEEDS).build()),
                         addEntry(0, LootItem.lootTableItem(AloofItems.SILPHIUM_SEEDS).build()),
-                        addEntry(0, LootItem.lootTableItem(AloofItems.MUSIC_DISC_FADING_MEMORIES).when(inLushCaves).build())
+                        addEntry(0, LootItem.lootTableItem(AloofItems.MUSIC_DISC_VESTIGE_DIRTY).when(inLushCaves).build())
                 ));
 
         String pitcherPlant = "loot_table/blocks/pitcher_crop";

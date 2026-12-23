@@ -21,7 +21,7 @@ public class AloofItemModelProvider extends BlueprintItemModelProvider {
 
                 HEALING_SALVE, HEALING_BOMB_MINECART,
 
-                MUSIC_DISC_MEMORIES, MUSIC_DISC_FADING_MEMORIES
+                MUSIC_DISC_VESTIGE, MUSIC_DISC_VESTIGE_DIRTY
         }) {
             this.basicItem(item.get());
         }

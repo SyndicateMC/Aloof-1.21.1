@@ -12,12 +12,12 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.JukeboxSong;
 
 public class AloofJukeboxSongs {
-    public static final ResourceKey<JukeboxSong> MEMORIES = create("memories");
-    public static final ResourceKey<JukeboxSong> FADING_MEMORIES = create("fading_memories");
+    public static final ResourceKey<JukeboxSong> VESTIGE = create("vestige");
+    public static final ResourceKey<JukeboxSong> VESTIGE_DIRTY = create("vestige_dirty");
 
     public static void bootstrap(BootstrapContext<JukeboxSong> context) {
-        register(context, MEMORIES, AloofSoundEvents.MUSIC_DISC_MEMORIES, 188, 3);
-        register(context, FADING_MEMORIES, AloofSoundEvents.MUSIC_DISC_FADING_MEMORIES, 138, 1);
+        register(context, VESTIGE, AloofSoundEvents.MUSIC_DISC_VESTIGE, 188, 3);
+        register(context, VESTIGE_DIRTY, AloofSoundEvents.MUSIC_DISC_VESTIGE_DIRTY, 136, 1);
     }
 
     private static ResourceKey<JukeboxSong> create(String name) {

@@ -10,7 +10,6 @@ import com.syndicatemc.aloof.core.data.server.modifiers.AloofDataRemolderProvide
 import com.syndicatemc.aloof.core.data.server.tags.AloofBlockTagsProvider;
 import com.syndicatemc.aloof.core.data.server.tags.AloofEntityTypeTagsProvider;
 import com.syndicatemc.aloof.core.data.server.tags.AloofItemTagsProvider;
-import com.syndicatemc.aloof.core.other.AloofClientCompat;
 import com.syndicatemc.aloof.core.other.AloofCompat;
 import com.syndicatemc.aloof.core.registry.*;
 import com.teamabnormals.blueprint.core.util.registry.BlockSubRegistryHelper;
@@ -19,7 +18,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import org.apache.logging.log4j.LogManager;
@@ -49,7 +48,7 @@ public class Aloof {
         bus.addListener(this::commonSetup);
         bus.addListener(this::dataSetup);
 
-        //container.registerConfig(ModConfig.Type.COMMON, AloofConfig.COMMON_SPEC);
+        container.registerConfig(ModConfig.Type.COMMON, AloofConfig.COMMON_SPEC);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

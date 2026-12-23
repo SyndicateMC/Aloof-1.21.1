@@ -1,6 +1,7 @@
 package com.syndicatemc.aloof.common.dispenser;
 
 import com.syndicatemc.aloof.common.item.HealingSalveItem;
+import com.syndicatemc.aloof.core.AloofConfig;
 import com.syndicatemc.aloof.core.other.tags.AloofEntityTypeTags;
 import com.syndicatemc.aloof.core.registry.AloofSoundEvents;
 import net.minecraft.core.BlockPos;
@@ -21,6 +22,8 @@ public class HealingSalveDispenseBehavior extends DefaultDispenseItemBehavior {
         ServerLevel level = source.level();
         BlockPos pos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
         RandomSource random = level.random;
+        float mult = AloofConfig.COMMON.salveHealAmount.get().floatValue();
+
         for(LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos), EntitySelector.NO_SPECTATORS)) {
             int maxDamage = stack.getMaxDamage();
             int currentDamage = stack.getDamageValue();
@@ -29,11 +32,11 @@ public class HealingSalveDispenseBehavior extends DefaultDispenseItemBehavior {
             float currentHealth = entity.getHealth();
             float missingHealth = maxHealth - currentHealth;
             if (maxHealth != currentHealth && !entity.isDeadOrDying() && !entity.getType().is(AloofEntityTypeTags.HEALING_BLACKLIST)) {
-                float amount = Math.min(Math.min(remainingDamage, 5), missingHealth);
+                float amount = Math.min(Math.min(remainingDamage * mult, 5 * mult), missingHealth);
                 entity.heal(amount);
                 for (int i = 0; i < Math.round(amount); i++) HealingSalveItem.spawnParticles(level, entity, random);
                 HealingSalveItem.playSound(level, entity, random, AloofSoundEvents.HEALING_SALVE_USE.get());
-                stack.setDamageValue(currentDamage + Math.round(amount));
+                stack.setDamageValue(currentDamage + Math.round(amount / mult));
                 if (remainingDamage - Math.round(amount) == 0) {
                     return this.consumeWithRemainder(source, stack, new ItemStack(Items.BOWL));
                 }

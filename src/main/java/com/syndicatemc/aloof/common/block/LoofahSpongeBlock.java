@@ -1,5 +1,6 @@
 package com.syndicatemc.aloof.common.block;
 
+import com.syndicatemc.aloof.core.AloofConfig;
 import com.syndicatemc.aloof.core.registry.AloofBlocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -11,12 +12,12 @@ public class LoofahSpongeBlock extends AbstractSpongeBlock {
 
     @Override
     protected int getMaxDepth() {
-        return 4;
+        return AloofConfig.COMMON.loofahAbsorptionRadius.get();
     }
 
     @Override
     protected int getMaxCount() {
-        return 32;
+        return AloofConfig.COMMON.loofahAbsorptionAmount.get();
     }
 
     @Override

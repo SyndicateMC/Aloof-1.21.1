@@ -13,6 +13,6 @@ public class AloofSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> HEALING_EXPLOSION = SOUND_EVENTS.createSoundEvent("block.healing_bomb.explode");
     public static final DeferredHolder<SoundEvent, SoundEvent> HEALING_FUSE = SOUND_EVENTS.createSoundEvent("block.healing_bomb.fuse");
 
-    public static final DeferredHolder<SoundEvent, SoundEvent> MUSIC_DISC_MEMORIES = SOUND_EVENTS.createSoundEvent("music_disc.memories");
-    public static final DeferredHolder<SoundEvent, SoundEvent> MUSIC_DISC_FADING_MEMORIES = SOUND_EVENTS.createSoundEvent("music_disc.fading_memories");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSIC_DISC_VESTIGE = SOUND_EVENTS.createSoundEvent("music_disc.vestige");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSIC_DISC_VESTIGE_DIRTY = SOUND_EVENTS.createSoundEvent("music_disc.vestige_dirty");
 }

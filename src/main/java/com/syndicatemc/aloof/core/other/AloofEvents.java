@@ -2,6 +2,7 @@ package com.syndicatemc.aloof.core.other;
 
 import com.syndicatemc.aloof.common.entity.living.HarvestChild;
 import com.syndicatemc.aloof.core.Aloof;
+import com.syndicatemc.aloof.core.AloofConfig;
 import com.syndicatemc.aloof.core.registry.AloofBlocks;
 import com.syndicatemc.aloof.core.registry.AloofEntityTypes;
 import com.syndicatemc.aloof.core.registry.AloofItems;
@@ -61,9 +62,9 @@ public class AloofEvents {
         }
 
         if (state.is(AloofBlocks.WET_LOOFAH_SPONGE)) {
-            if (useItem.is(AloofItems.MUSIC_DISC_FADING_MEMORIES)) {
+            if (useItem.is(AloofItems.MUSIC_DISC_VESTIGE_DIRTY)) {
                 useItem.shrink(1);
-                player.addItem(AloofItems.MUSIC_DISC_MEMORIES.get().getDefaultInstance());
+                player.addItem(AloofItems.MUSIC_DISC_VESTIGE.get().getDefaultInstance());
                 level.setBlock(pos, AloofBlocks.LOOFAH_SPONGE.get().defaultBlockState(), 3);
                 level.playSound(null, pos, SoundEvents.WET_SPONGE_BREAK, SoundSource.BLOCKS, 1.0F, 1.1F + AloofUtils.getVariance(level.random, 0.1F));
                 if (level instanceof ServerLevel serverLevel) {
@@ -90,7 +91,7 @@ public class AloofEvents {
             accessor instanceof Level level &&
             state.getBlock() instanceof PitcherCropBlock block &&
             state.getValue(PitcherCropBlock.AGE).equals(4) &&
-            accessor.getRandom().nextFloat() < 0.01F &&
+            accessor.getRandom().nextDouble() < AloofConfig.COMMON.harvestChildChance.get() &&
             !player.isCreative()
         ) {
             boolean isLower = state.getValue(DoublePlantBlock.HALF).equals(DoubleBlockHalf.LOWER);
